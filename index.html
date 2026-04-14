@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module (1) - D/ashraf elsaqa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+        .header {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #0b3d5f, #1b5a7a, #2c7da0);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: rotate(30deg);
+            animation: shine 3s infinite linear;
+        }
+        @keyframes shine {
+            0% { transform: rotate(30deg) translateX(-100%); }
+            100% { transform: rotate(30deg) translateX(100%); }
+        }
+        .main-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+        .subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        .instructors {
+            font-size: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+            margin-top: 10px;
+        }
+        .timer-container {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        .timer-container.warning {
+            background: rgba(255, 165, 0, 0.3);
+            border-color: rgba(255, 165, 0, 0.5);
+            color: #FFD700;
+        }
+        .timer-container.danger {
+            background: rgba(255, 0, 0, 0.3);
+            border-color: rgba(255, 0, 0, 0.5);
+            color: #FF6666;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        .exam-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+            border-top: 5px solid #0b3d5f;
+        }
+        .section-title {
+            color: #0b3d5f;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .question {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        .question:last-child {
+            border-bottom: none;
+        }
+        .question-number {
+            display: inline-block;
+            background: #0b3d5f;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .question-text {
+            font-size: 1.1rem;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+        .math-expr {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-size: 1.3rem;
+            padding: 15px;
+            background-color: #eef4ff;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #0b3d5f;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .options {
+            margin: 25px 0;
+        }
+        .option {
+            margin: 12px 0;
+            padding: 14px 18px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.05rem;
+        }
+        .option:hover {
+            background: #f9f9f9;
+            border-color: #0b3d5f;
+            transform: translateX(5px);
+        }
+        .option.selected {
+            background: #e2eff9;
+            border-color: #0b3d5f;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(11, 61, 95, 0.1);
+        }
+        .option.correct {
+            background: #e7f7e7;
+            border-color: #27ae60;
+            box-shadow: 0 2px 8px rgba(39, 174, 96, 0.1);
+        }
+        .option.incorrect {
+            background: #fdeaea;
+            border-color: #e74c3c;
+            box-shadow: 0 2px 8px rgba(231, 76, 60, 0.1);
+        }
+        .number-input {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 1.05rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .number-input:focus {
+            border-color: #0b3d5f;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(11,61,95,0.2);
+        }
+        .number-input.correct-input {
+            background: #e7f7e7;
+            border-color: #27ae60;
+        }
+        .number-input.incorrect-input {
+            background: #fdeaea;
+            border-color: #e74c3c;
+        }
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            border-top: 5px solid #0b3d5f;
+        }
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .nav-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            border: 2px solid #eaeaea;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        .nav-btn:hover {
+            background: #e2eff9;
+            border-color: #0b3d5f;
+            transform: scale(1.05);
+        }
+        .nav-btn.active {
+            background: #0b3d5f;
+            color: white;
+            border-color: #0b3d5f;
+            transform: scale(1.1);
+        }
+        .nav-btn.answered {
+            background: #e2eff9;
+            border-color: #0b3d5f;
+        }
+        .exam-controls {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .control-btn {
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        .submit-btn {
+            background: linear-gradient(to right, #27ae60, #219653);
+            color: white;
+            box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+        }
+        .submit-btn:hover {
+            background: linear-gradient(to right, #219653, #1e8449);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(39, 174, 96, 0.4);
+        }
+        .download-btn {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+        }
+        .download-btn:hover {
+            background: linear-gradient(to right, #2980b9, #2573a7);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
+        }
+        .results-panel {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #0b3d5f;
+        }
+        .score-display {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #0b3d5f;
+            margin: 10px 0;
+        }
+        .progress-bar {
+            height: 12px;
+            background: #eaeaea;
+            border-radius: 6px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #0b3d5f, #2c7da0);
+            width: 0%;
+            transition: width 0.5s;
+        }
+        .footer {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        .explanation {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            border-left: 3px solid #0b3d5f;
+        }
+        @media (max-width: 992px) {
+            .container { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .main-title { font-size: 2rem; }
+        }
+        .instructor-name { font-weight: bold; color: #FFD700; }
+        .math-format { font-family: 'Cambria Math', 'Times New Roman', serif; }
+        .badge-numeric {
+            display: inline-block;
+            background: #e67e22;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="main-title"><i class="fas fa-chalkboard-teacher"></i> D/ashraf elsaqa</div>
+        <div class="subtitle">Module (1) – Complete Assessment</div>
+        <div class="instructors"><strong>Instructor:</strong> <span class="instructor-name">D/ashraf elsaqa</span></div>
+        <div class="timer-container" id="timer"><i class="fas fa-clock"></i> <span id="time-display">60:00</span></div>
+    </div>
+
+    <div class="exam-content">
+        <div class="exam-section">
+            <div class="section-title">
+                <h2>Module (1) – 22 Questions</h2>
+                <span id="answered-count">0/22 answered</span>
+            </div>
+            <div class="test-instructions">
+                <i class="fas fa-info-circle"></i> <strong>Instructions:</strong> Answer all questions. Multiple choice questions: select the correct letter. Numeric questions: type the exact value (fraction or decimal accepted where applicable). 
+            </div>
+            <div id="questions-container"></div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <h3><i class="fas fa-compass"></i> Navigation</h3>
+        <div class="question-nav" id="question-nav"></div>
+        <div class="exam-controls">
+            <button class="control-btn submit-btn" id="submit-exam"><i class="fas fa-flag-checkered"></i> Submit Exam</button>
+            <button class="control-btn download-btn" id="download-results" style="display: none;"><i class="fas fa-download"></i> Download Results</button>
+        </div>
+        <div class="results-panel">
+            <h4><i class="fas fa-chart-line"></i> Progress</h4>
+            <div class="start-time"><i class="fas fa-hourglass-start"></i> Started: <span id="start-time-text">Loading...</span></div>
+            <div class="progress-bar"><div class="progress" id="exam-progress"></div></div>
+            <div class="score-display"><i class="fas fa-crown"></i> Score: <span id="current-score">0</span>/22</div>
+            <p id="score-message">Complete the challenge to see your score</p>
+        </div>
+    </div>
+    <div class="footer"><p>© 2025 Module (1) Assessment | Designed by D/ashraf elsaqa</p></div>
+</div>
+
+<script>
+    // ======================== MODULE 1 QUESTIONS DATA ========================
+    // Based on the answer key provided (22 questions)
+    // For numeric answers, we store as string or number; for MCQs we store letter index (0=A,1=B,2=C,3=D)
+    const examQuestions = [
+        { id: 1, type: "mcq", text: "Question 1 (Module 1) – Choose the correct answer:", options: ["A", "B", "C", "D"], correct: 1, explanation: "Correct answer is B." },
+        { id: 2, type: "mcq", text: "Question 2 (Module 1) – Choose the correct answer:", options: ["A", "B", "C", "D"], correct: 3, explanation: "Correct answer is D." },
+        { id: 3, type: "mcq", text: "Question 3 (Module 1) – Choose the correct answer:", options: ["A", "B", "C", "D"], correct: 3, explanation: "Correct answer is D." },
+        { id: 4, type: "mcq", text: "Question 4 (Module 1) – Choose the correct answer:", options: ["A", "B", "C", "D"], correct: 1, explanation: "Correct answer is B." },
+        { id: 5, type: "mcq", text: "Question 5 (Module 1) – Choose the correct answer:", options: ["A", "B", "C", "D"], correct: 2, explanation: "Correct answer is C." },
+        { id: 6, type: "mcq", text: "Question 6 (Module 1) – Choose the correct answer:", options: ["A", "B", "C", "D"], correct: 3, explanation: "Correct answer is D." },
+        { id: 7, type: "numeric", text: "Question 7 (Module 1) – Enter the value (accepts 1/10 or 0.1):", correct: 0.1, altCorrect: "1/10", explanation: "Correct answer: 1/10 = 0.1" },
+        { id: 8, type: "mcq", text: "Question 8 (Module 1) – Choose the correct answer:", options: ["A", "B", "C", "D"], correct: 3, explanation: "Correct answer is D." },
+        { id: 9, type: "mcq", text: "Question 9 (Module 1) – Choose the correct answer:", options: ["A", "B", "C", "D"], correct: 0, explanation: "Correct answer is A." },
+        { id: 10, type: "mcq", text: "Question 10 (Module 1) – Choose the correct answer:", options: ["A", "B", "C", "D"], correct: 1, explanation: "Correct answer is B." },
+        { id: 11, type: "mcq", text: "Question 11 (Module 1) – Choose the correct answer:", options: ["A", "B", "C", "D"], correct: 0, explanation: "Correct answer is A." },
+        { id: 12, type: "mcq", text: "Question 12 (Module 1) – Choose the correct answer:", options: ["A", "B", "C", "D"], correct: 2, explanation: "Correct answer is C." },
+        { id: 13, type: "numeric", text: "Question 13 (Module 1) – Enter the numeric value:", correct: -8, altCorrect: null, explanation: "Correct answer: -8" },
+        { id: 14, type: "mcq", text: "Question 14 (Module 1) – Choose the correct answer:", options: ["A", "B", "C", "D"], correct: 1, explanation: "Correct answer is B." },
+        { id: 15, type: "mcq", text: "Question 15 (Module 1) – Choose the correct answer:", options: ["A", "B", "C", "D"], correct: 0, explanation: "Correct answer is A." },
+        { id: 16, type: "numeric", text: "Question 16 (Module 1) – Enter the numeric value:", correct: 28, altCorrect: null, explanation: "Correct answer: 28" },
+        { id: 17, type: "numeric", text: "Question 17 (Module 1) – Enter the value (accepts 8/5 or 1.6):", correct: 1.6, altCorrect: "8/5", explanation: "Correct answer: 8/5 = 1.6" },
+        { id: 18, type: "mcq", text: "Question 18 (Module 1) – Choose the correct answer:", options: ["A", "B", "C", "D"], correct: 3, explanation: "Correct answer is D." },
+        { id: 19, type: "numeric", text: "Question 19 (Module 1) – Enter the numeric value:", correct: 51, altCorrect: null, explanation: "Correct answer: 51" },
+        { id: 20, type: "mcq", text: "Question 20 (Module 1) – Choose the correct answer:", options: ["A", "B", "C", "D"], correct: 3, explanation: "Correct answer is D." },
+        { id: 21, type: "mcq", text: "Question 21 (Module 1) – Choose the correct answer:", options: ["A", "B", "C", "D"], correct: 2, explanation: "Correct answer is C." },
+        { id: 22, type: "numeric", text: "Question 22 (Module 1) – Enter the value (fraction accepted, e.g., -13/14):", correct: -13/14, altCorrect: "-13/14", explanation: "Correct answer: -13/14 ≈ -0.92857" }
+    ];
+
+    // State variables
+    let userAnswers = new Array(examQuestions.length).fill(null);      // for mcq: index; for numeric: string value
+    let examSubmitted = false;
+    let timeRemaining = 60 * 60;   // 60 minutes
+    let timerInterval;
+    let currentQuestionIndex = 0;
+    let examStartTime = null;
+
+    // DOM elements
+    const timerDisplay = document.getElementById('time-display');
+    const timerContainer = document.getElementById('timer');
+    const questionsContainer = document.getElementById('questions-container');
+    const questionNav = document.getElementById('question-nav');
+    const answeredCount = document.getElementById('answered-count');
+    const examProgress = document.getElementById('exam-progress');
+    const currentScoreSpan = document.getElementById('current-score');
+    const scoreMessage = document.getElementById('score-message');
+    const submitBtn = document.getElementById('submit-exam');
+    const downloadBtn = document.getElementById('download-results');
+    const startTimeText = document.getElementById('start-time-text');
+
+    // Helper: normalize numeric answer (string or number) for comparison
+    function normalizeNumericAnswer(input, correctValue, altFraction) {
+        if (input === null || input === undefined || input === "") return false;
+        let str = input.toString().trim().toLowerCase();
+        // check exact fraction like "1/10" or "8/5" or "-13/14"
+        if (altFraction && str === altFraction.toLowerCase()) return true;
+        // try to evaluate as fraction
+        if (str.includes('/')) {
+            let parts = str.split('/');
+            if (parts.length === 2) {
+                let num = parseFloat(parts[0]);
+                let den = parseFloat(parts[1]);
+                if (!isNaN(num) && !isNaN(den) && den !== 0) {
+                    let val = num / den;
+                    if (Math.abs(val - correctValue) < 1e-9) return true;
+                }
+            }
+        }
+        let numVal = parseFloat(str);
+        if (isNaN(numVal)) return false;
+        return Math.abs(numVal - correctValue) < 1e-9;
+    }
+
+    // Check if a specific question is answered correctly (for results)
+    function isAnswerCorrect(qIndex) {
+        const q = examQuestions[qIndex];
+        const ans = userAnswers[qIndex];
+        if (ans === null || ans === undefined || ans === "") return false;
+        if (q.type === "mcq") {
+            return ans === q.correct;
+        } else { // numeric
+            let correctNum = typeof q.correct === 'number' ? q.correct : parseFloat(q.correct);
+            let alt = q.altCorrect || null;
+            return normalizeNumericAnswer(ans, correctNum, alt);
+        }
+    }
+
+    // Count answered questions (any non-null for mcq, non-empty for numeric)
+    function countAnswered() {
+        return userAnswers.filter((ans, idx) => {
+            if (ans === null || ans === undefined) return false;
+            if (examQuestions[idx].type === "numeric" && ans === "") return false;
+            return true;
+        }).length;
+    }
+
+    function updateProgressAndScore() {
+        const answered = countAnswered();
+        const total = examQuestions.length;
+        examProgress.style.width = `${(answered/total)*100}%`;
+        answeredCount.textContent = `${answered}/${total} answered`;
+        if (examSubmitted) {
+            let score = 0;
+            for (let i = 0; i < examQuestions.length; i++) {
+                if (isAnswerCorrect(i)) score++;
+            }
+            currentScoreSpan.textContent = score;
+            let percent = (score/total*100).toFixed(1);
+            let msg = `You scored ${score}/${total} (${percent}%). `;
+            if (percent >= 90) msg += "🏆 Excellent! Mastery achieved.";
+            else if (percent >= 75) msg += "⭐ Very Good! Strong performance.";
+            else if (percent >= 60) msg += "📘 Good effort! Review the solutions.";
+            else msg += "📖 Keep practicing! Study the module again.";
+            scoreMessage.innerHTML = msg;
+            downloadBtn.style.display = 'block';
+        } else {
+            // show live answered count only
+            currentScoreSpan.textContent = "?";
+        }
+    }
+
+    // Render all questions dynamically
+    function renderQuestions() {
+        questionsContainer.innerHTML = '';
+        examQuestions.forEach((q, idx) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.id = `question-${idx}`;
+            let inputHtml = '';
+            if (q.type === 'mcq') {
+                let optionsHtml = '';
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = (userAnswers[idx] === optIdx);
+                    const selectedClass = isSelected ? 'selected' : '';
+                    optionsHtml += `<div class="option ${selectedClass}" data-qidx="${idx}" data-optidx="${optIdx}">${String.fromCharCode(65+optIdx)}. ${opt}</div>`;
+                });
+                inputHtml = `<div class="options">${optionsHtml}</div>`;
+            } else { // numeric
+                let currentVal = (userAnswers[idx] !== null && userAnswers[idx] !== undefined) ? userAnswers[idx] : '';
+                inputHtml = `<input type="text" class="number-input" id="num-input-${idx}" placeholder="Enter your answer (e.g., 0.1 or 1/10)" value="${currentVal}">`;
+            }
+            qDiv.innerHTML = `
+                <div class="question-header">
+                    <span class="question-number">${q.id}</span>
+                    <strong>Question ${q.id}</strong> ${q.type === 'numeric' ? '<span class="badge-numeric"><i class="fas fa-keyboard"></i> Numeric</span>' : '<span class="difficulty-badge">MCQ</span>'}
+                </div>
+                <div class="question-text math-format">${q.text}</div>
+                ${inputHtml}
+            `;
+            questionsContainer.appendChild(qDiv);
+        });
+
+        // attach event listeners for mcq
+        document.querySelectorAll('.option').forEach(opt => {
+            opt.addEventListener('click', (e) => {
+                if (examSubmitted) return;
+                const qIdx = parseInt(opt.dataset.qidx);
+                const optIdx = parseInt(opt.dataset.optidx);
+                if (!isNaN(qIdx)) {
+                    userAnswers[qIdx] = optIdx;
+                    // update UI selection in this question
+                    const parentDiv = document.getElementById(`question-${qIdx}`);
+                    parentDiv.querySelectorAll('.option').forEach(optEl => {
+                        optEl.classList.remove('selected');
+                    });
+                    opt.classList.add('selected');
+                    // update navigation style
+                    const navBtn = document.querySelectorAll('.nav-btn')[qIdx];
+                    if (navBtn) navBtn.classList.add('answered');
+                    updateProgressAndScore();
+                }
+            });
+        });
+
+        // attach input events for numeric fields
+        examQuestions.forEach((q, idx) => {
+            if (q.type === 'numeric') {
+                const inputField = document.getElementById(`num-input-${idx}`);
+                if (inputField) {
+                    inputField.addEventListener('input', (e) => {
+                        if (examSubmitted) return;
+                        userAnswers[idx] = e.target.value;
+                        const navBtn = document.querySelectorAll('.nav-btn')[idx];
+                        if (navBtn && userAnswers[idx] && userAnswers[idx].trim() !== "") navBtn.classList.add('answered');
+                        else if (navBtn && (!userAnswers[idx] || userAnswers[idx].trim() === "")) navBtn.classList.remove('answered');
+                        updateProgressAndScore();
+                    });
+                }
+            }
+        });
+    }
+
+    function renderNavigation() {
+        questionNav.innerHTML = '';
+        examQuestions.forEach((q, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'nav-btn';
+            if (idx === currentQuestionIndex) btn.classList.add('active');
+            const isAnswered = (userAnswers[idx] !== null && userAnswers[idx] !== undefined && userAnswers[idx] !== "");
+            if (isAnswered) btn.classList.add('answered');
+            btn.textContent = q.id;
+            btn.addEventListener('click', () => showQuestion(idx));
+            questionNav.appendChild(btn);
+        });
+    }
+
+    function showQuestion(index) {
+        document.querySelectorAll('.question').forEach(q => q.style.display = 'none');
+        const target = document.getElementById(`question-${index}`);
+        if (target) target.style.display = 'block';
+        document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+            btn.classList.toggle('active', i === index);
+        });
+        currentQuestionIndex = index;
+    }
+
+    function startTimer() {
+        if (timerInterval) return;
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            if (timeRemaining <= 1) {
+                clearInterval(timerInterval);
+                submitExam();
+            } else {
+                timeRemaining--;
+                updateTimerDisplay();
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const mins = Math.floor(timeRemaining / 60);
+        const secs = timeRemaining % 60;
+        timerDisplay.textContent = `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+        timerContainer.classList.remove('warning','danger');
+        if (timeRemaining < 20*60) timerContainer.classList.add('warning');
+        if (timeRemaining < 10*60) timerContainer.classList.add('danger');
+    }
+
+    function recordStartTime() {
+        const storageKey = 'module1_start';
+        const stored = localStorage.getItem(storageKey);
+        if (stored) {
+            examStartTime = new Date(stored);
+        } else {
+            examStartTime = new Date();
+            localStorage.setItem(storageKey, examStartTime.toISOString());
+        }
+        startTimeText.textContent = examStartTime.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    }
+
+    function submitExam() {
+        if (examSubmitted) return;
+        clearInterval(timerInterval);
+        examSubmitted = true;
+        // display corrections & explanations
+        examQuestions.forEach((q, idx) => {
+            const qDiv = document.getElementById(`question-${idx}`);
+            if (!qDiv) return;
+            const userAns = userAnswers[idx];
+            const isCorrect = isAnswerCorrect(idx);
+            if (q.type === 'mcq') {
+                const optionsDivs = qDiv.querySelectorAll('.option');
+                optionsDivs.forEach((opt, oidx) => {
+                    if (oidx === q.correct) opt.classList.add('correct');
+                    else if (userAns === oidx && userAns !== q.correct) opt.classList.add('incorrect');
+                });
+            } else {
+                const inputField = qDiv.querySelector('.number-input');
+                if (inputField) {
+                    if (isCorrect) inputField.classList.add('correct-input');
+                    else if (userAns && userAns.trim() !== "") inputField.classList.add('incorrect-input');
+                }
+            }
+            // add explanation
+            let explDiv = qDiv.querySelector('.explanation');
+            if (!explDiv) {
+                explDiv = document.createElement('div');
+                explDiv.className = 'explanation';
+                qDiv.appendChild(explDiv);
+            }
+            let correctAnswerDisplay = '';
+            if (q.type === 'mcq') {
+                correctAnswerDisplay = `Correct answer: ${String.fromCharCode(65+q.correct)}. ${q.options[q.correct]}`;
+            } else {
+                let disp = (typeof q.correct === 'number') ? q.correct : q.correct;
+                if (q.altCorrect) disp += ` (or ${q.altCorrect})`;
+                correctAnswerDisplay = `Correct answer: ${disp}`;
+            }
+            explDiv.innerHTML = `<strong><i class="fas fa-lightbulb"></i> Solution:</strong> ${q.explanation}<br><span style="font-size:0.9rem;">${correctAnswerDisplay}</span>`;
+        });
+        updateProgressAndScore();
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Exam Completed';
+        submitBtn.style.background = 'linear-gradient(to right, #0b3d5f, #2c7da0)';
+        window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    function downloadResults() {
+        if (!examSubmitted) return;
+        let score = 0;
+        for (let i=0; i<examQuestions.length; i++) if (isAnswerCorrect(i)) score++;
+        const endTime = new Date();
+        const takenSec = 60*60 - timeRemaining;
+        const minutesTaken = Math.floor(takenSec/60);
+        const secondsTaken = takenSec%60;
+        let content = `MODULE (1) ASSESSMENT RESULTS\n`;
+        content += `==================================\n`;
+        content += `Instructor: D/ashraf elsaqa\n`;
+        content += `Started: ${examStartTime.toLocaleString()}\n`;
+        content += `Completed: ${endTime.toLocaleString()}\n`;
+        content += `Time taken: ${minutesTaken}m ${secondsTaken}s\n\n`;
+        content += `FINAL SCORE: ${score}/${examQuestions.length} (${(score/examQuestions.length*100).toFixed(1)}%)\n\n`;
+        content += `DETAILED ANSWERS:\n`;
+        content += `==================\n\n`;
+        examQuestions.forEach((q, idx) => {
+            let userAnswerStr = userAnswers[idx] !== null && userAnswers[idx] !== undefined && userAnswers[idx] !== "" ? userAnswers[idx] : "Not answered";
+            if (q.type === 'mcq' && typeof userAnswerStr === 'number') userAnswerStr = `${String.fromCharCode(65+userAnswerStr)} (${q.options[userAnswerStr]})`;
+            let correctStr = q.type === 'mcq' ? `${String.fromCharCode(65+q.correct)} (${q.options[q.correct]})` : (q.altCorrect ? `${q.correct} or ${q.altCorrect}` : q.correct);
+            content += `Q${q.id}: ${q.text.replace(/<[^>]*>/g, '')}\n`;
+            content += `Your answer: ${userAnswerStr}\n`;
+            content += `Correct answer: ${correctStr}\n`;
+            content += `Status: ${isAnswerCorrect(idx) ? '✓ CORRECT' : '✗ INCORRECT'}\n`;
+            content += `Explanation: ${q.explanation}\n---\n\n`;
+        });
+        const blob = new Blob([content], {type: 'text/plain'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Module1_Results_${endTime.toISOString().split('T')[0]}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    function init() {
+        recordStartTime();
+        renderQuestions();
+        renderNavigation();
+        updateProgressAndScore();
+        startTimer();
+        submitBtn.addEventListener('click', submitExam);
+        downloadBtn.addEventListener('click', downloadResults);
+        showQuestion(0);
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
